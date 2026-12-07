@@ -9,11 +9,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Caio Belmont | Desenvolvedor Back End" />
   <meta property="og:description" content="Estudante de Ciência da Computação, foco em Back End. Veja meus projetos e entre em contato." />
-  <meta property="og:image" content="assets/img/logo.webp" />
-
+  <meta property="og:image" content="/assets/img/logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="/css/style.css" />
+
+  <link rel="stylesheet" href="/css/style.css?v=20261207d" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
@@ -51,17 +51,19 @@
       <div class="blob blob-2"></div>
     </div>
     <div class="hero-content">
+      <p class="hero-status"><span class="status-dot"></span> Aberto a estágio e projetos</p>
       <p class="hero-greeting">Olá, eu sou</p>
       <h1 class="hero-name">Caio <span class="highlight">Belmont</span></h1>
       <h2 class="hero-title">
-        <span class="typed-text" id="typed"></span><span class="cursor">|</span>
+        <span class="typed-text">Desenvolvedor Back End</span>
       </h2>
       <p class="hero-description">
-        Desenvolvedor apaixonado por criar experiências digitais incríveis,
-        com foco em código limpo, prático e facilitado.
+        Estudante de Ciência da Computação na CESAR School, em Recife.
+        Escrevo back end em Python e Node.js e faço jogos em C.
       </p>
       <div class="hero-buttons">
         <a href="#projects" class="btn btn-primary">Ver Projetos</a>
+        <a href="/assets/cv/Caio_Henrique_De_Sena_Belmont.pdf" class="btn btn-outline" download><i class="fas fa-download"></i> Baixar CV</a>
         <a href="#contact" class="btn btn-outline">Falar Comigo</a>
       </div>
       <div class="hero-socials">
@@ -75,7 +77,7 @@
         <div class="avatar-ring"></div>
         <div class="avatar-placeholder">
           <img
-            src="assets/img/logo.webp"
+            src="/assets/img/logo.webp"
             alt="Foto de Caio Belmont"
             id="avatar-img"
             width="720" height="960" fetchpriority="high"
@@ -83,16 +85,9 @@
           />
           <div id="avatar-initials" class="avatar-initials" style="display:none;">CB</div>
         </div>
-        <div class="floating-badge badge-1"><i class="fab fa-js"></i></div>
-        <div class="floating-badge badge-2"><i class="fab fa-html5"></i></div>
-        <div class="floating-badge badge-3"><i class="fab fa-node-js"></i></div>
-        <div class="floating-badge badge-4"><i class="fab fa-python"></i></div>
       </div>
     </div>
-    <div class="scroll-indicator">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
+
   </section>
 
   <!-- ABOUT -->
@@ -228,10 +223,10 @@
         <!-- Projeto: L.A Prime Soluções -->
         <div class="project-card">
           <div class="project-image">
-            <img src="/assets/servicos/laprime.png" alt="L.A Prime Soluções" />
+            <div class="project-img-placeholder" style="--proj-color: #ff6b6b"><i class="fas fa-briefcase"></i></div>
             <div class="project-overlay">
-              <a href="https://laprimesolucoes.vercel.app/index.html" target="_blank" class="project-btn">
-                <i class="fas fa-external-link-alt"></i> Ver Projeto
+              <a href="https://github.com/BelmontBeta/jesuinoRefrigeracao" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Ver L.A Prime Soluções no GitHub">
+                <i class="fab fa-github"></i>
               </a>
             </div>
           </div>
@@ -246,16 +241,17 @@
               <span class="project-tag">JavaScript</span>
               <span class="project-tag">Vercel</span>
             </div>
+            <a href="https://github.com/BelmontBeta/jesuinoRefrigeracao" target="_blank" rel="noopener noreferrer" class="btn btn-outline project-repo" style="align-self:flex-start;width:auto;margin-top:20px;padding:8px 18px;font-size:0.82rem;gap:6px;border-width:1.5px"><i class="fab fa-github"></i> Acessar repositório</a>
           </div>
         </div>
 
          <!-- Projeto: I.A Register Website -->
         <div class="project-card">
           <div class="project-image">
-            <img src="/assets/servicos/registros-ia.png" alt="I.A Register Website" />
+            <div class="project-img-placeholder" style="--proj-color: #d946ef"><i class="fas fa-clipboard-list"></i></div>
             <div class="project-overlay">
-              <a href="https://ia-formulario-xi.vercel.app/dados.html" target="_blank" class="project-btn">
-                <i class="fas fa-external-link-alt"></i> Ver Projeto
+              <a href="https://github.com/BelmontBeta/IA-Formulario" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Ver I.A Register no GitHub">
+                <i class="fab fa-github"></i>
               </a>
             </div>
           </div>
@@ -271,16 +267,17 @@
               <span class="project-tag">Supabase</span>
               <span class="project-tag">Vercel</span>
             </div>
+            <a href="https://github.com/BelmontBeta/IA-Formulario" target="_blank" rel="noopener noreferrer" class="btn btn-outline project-repo" style="align-self:flex-start;width:auto;margin-top:20px;padding:8px 18px;font-size:0.82rem;gap:6px;border-width:1.5px"><i class="fab fa-github"></i> Acessar repositório</a>
           </div>
         </div>
 
         <!-- Central Desk Cesar School -->
         <div class="project-card">
           <div class="project-image">
-            <img src="/assets/servicos/centraldesk.png" alt="Central Desk Cesar School" />
+            <div class="project-img-placeholder" style="--proj-color: #1572b6"><i class="fas fa-desktop"></i></div>
             <div class="project-overlay">
-              <a href="https://centraldesk-cesar.vercel.app" target="_blank" class="project-btn">
-                <i class="fas fa-external-link-alt"></i> Ver Projeto
+              <a href="https://github.com/BelmontBeta/CentralDesk-CC-Turma-A---CESAR-School" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Ver Central Desk no GitHub">
+                <i class="fab fa-github"></i>
               </a>
             </div>
           </div>
@@ -295,51 +292,88 @@
               <span class="project-tag">JavaScript</span>
               <span class="project-tag">Vercel</span>
             </div>
+            <a href="https://github.com/BelmontBeta/CentralDesk-CC-Turma-A---CESAR-School" target="_blank" rel="noopener noreferrer" class="btn btn-outline project-repo" style="align-self:flex-start;width:auto;margin-top:20px;padding:8px 18px;font-size:0.82rem;gap:6px;border-width:1.5px"><i class="fab fa-github"></i> Acessar repositório</a>
           </div>
         </div>
 
-        <article class="project-card">
+
+        <!-- Projeto: LOGIC CORE -->
+        <div class="project-card">
           <div class="project-image">
             <div class="project-img-placeholder" style="--proj-color: #6c63ff"><i class="fas fa-puzzle-piece"></i></div>
+            <div class="project-overlay">
+              <a href="https://github.com/BelmontBeta/logiccore" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Ver LOGIC CORE no GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
           </div>
-          <div class="project-info">
+          <div class="project-content">
             <h3 class="project-title">LOGIC CORE</h3>
-            <p class="project-description">Jogo de aventura e lógica em C com raylib. Você controla o BIT, explora três salas e resolve minigames antes que a bateria acabe.</p>
-            <div class="project-tags"><span class="tag">C</span><span class="tag">raylib</span><span class="tag">Game dev</span></div>
-            <a class="project-cta" href="https://github.com/BelmontBeta/logiccore" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Ver no GitHub</a>
+            <p class="project-description">
+              Jogo de aventura e lógica em C com raylib. Você controla o BIT, explora três salas e resolve minigames antes que a bateria acabe.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">C</span>
+              <span class="project-tag">raylib</span>
+              <span class="project-tag">Game dev</span>
+            </div>
+            <a href="https://github.com/BelmontBeta/logiccore" target="_blank" rel="noopener noreferrer" class="btn btn-outline project-repo" style="align-self:flex-start;width:auto;margin-top:20px;padding:8px 18px;font-size:0.82rem;gap:6px;border-width:1.5px"><i class="fab fa-github"></i> Acessar repositório</a>
           </div>
-        </article>
+        </div>
 
-        <article class="project-card">
+        <!-- Projeto: Volterra -->
+        <div class="project-card">
+          <div class="project-image">
+            <div class="project-img-placeholder" style="--proj-color: #f59e0b"><i class="fas fa-gamepad"></i></div>
+            <div class="project-overlay">
+              <a href="https://github.com/HenriqueCarneiro-dev/VolTerra" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Ver Volterra no GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Volterra</h3>
+            <p class="project-description">
+              Jogo em C com mapa do Brasil dividido em regiões que vão sendo liberadas por fase, com versão em terminal e gráfica com raylib. Desenvolvido em equipe.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">C</span>
+              <span class="project-tag">raylib</span>
+              <span class="project-tag">Projeto em equipe</span>
+            </div>
+            <a href="https://github.com/HenriqueCarneiro-dev/VolTerra" target="_blank" rel="noopener noreferrer" class="btn btn-outline project-repo" style="align-self:flex-start;width:auto;margin-top:20px;padding:8px 18px;font-size:0.82rem;gap:6px;border-width:1.5px"><i class="fab fa-github"></i> Acessar repositório</a>
+          </div>
+        </div>
+
+        <!-- Projeto: Projeto Impacta -->
+        <div class="project-card">
           <div class="project-image">
             <div class="project-img-placeholder" style="--proj-color: #00d4aa"><i class="fas fa-leaf"></i></div>
+            <div class="project-overlay">
+              <a href="https://github.com/BelmontBeta/projeto-impacta" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Ver Projeto Impacta no GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
           </div>
-          <div class="project-info">
+          <div class="project-content">
             <h3 class="project-title">Projeto Impacta</h3>
-            <p class="project-description">Aplicação web em Django sobre gestão ESG para pequenas e médias empresas do setor alimentício. Feito em equipe na CESAR School.</p>
-            <div class="project-tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Projeto em equipe</span></div>
-            <a class="project-cta" href="https://github.com/BelmontBeta/projeto-impacta" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Ver no GitHub</a>
+            <p class="project-description">
+              Aplicação web em Django sobre gestão ESG para pequenas e médias empresas do setor alimentício. Feito em equipe na CESAR School.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">Django</span>
+              <span class="project-tag">Projeto em equipe</span>
+            </div>
+            <a href="https://github.com/BelmontBeta/projeto-impacta" target="_blank" rel="noopener noreferrer" class="btn btn-outline project-repo" style="align-self:flex-start;width:auto;margin-top:20px;padding:8px 18px;font-size:0.82rem;gap:6px;border-width:1.5px"><i class="fab fa-github"></i> Acessar repositório</a>
           </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-image">
-            <div class="project-img-placeholder" style="--proj-color: #3776ab"><i class="fas fa-gamepad"></i></div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Volterra</h3>
-            <p class="project-description">Jogo em C com mapa do Brasil dividido em regiões que vão sendo liberadas por fase, com versão em terminal e gráfica com raylib. Desenvolvido em dupla; participei do desenvolvimento.</p>
-            <div class="project-tags"><span class="tag">C</span><span class="tag">raylib</span><span class="tag">Projeto em equipe</span></div>
-            <a class="project-cta" href="https://github.com/HenriqueCarneiro-dev/VolTerra" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Ver no GitHub</a>
-          </div>
-        </article>
-
+        </div>
       </div>
 
     </div>
   </section>
 
-  <!-- INSPIRAÇÕES -->
+    <!-- INSPIRAÇÕES -->
   <section class="inspirations section" id="inspirations">
     <div class="container">
       <div class="section-header">
@@ -347,10 +381,10 @@
         <h2 class="section-title">Minhas <span class="highlight">inspirações</span></h2>
       </div>
       <div class="inspirations-buttons">
-        <a href="/paginas/professores.html" class="btn btn-primary">
+        <a href="/paginas/professores.html" class="btn btn-secondary">
           <i class="fa-solid fa-eye"></i> Educadores
         </a>
-        <a href="/paginas/Extras.html" class="btn btn-primary">
+        <a href="/paginas/Extras.html" class="btn btn-secondary">
           <i class="fa-solid fa-bolt"></i> Extras
         </a>
       </div>
@@ -371,7 +405,7 @@
             <div class="contact-icon"><i class="fas fa-envelope"></i></div>
             <div>
               <span class="contact-label">Email</span>
-              <span class="contact-value">BelmontCaioContato@gmail.com</span>
+              <span class="contact-value">belmontcaiocontato@gmail.com</span>
             </div>
           </a>
           <a class="contact-item" href="https://www.linkedin.com/in/caio-belmont-29b6191aa/" target="_blank" rel="noopener noreferrer">
@@ -455,6 +489,6 @@
     <i class="fas fa-chevron-up"></i>
   </button>
 
-  <script src="/sistemas/script.js"></script>
+  <script src="/sistemas/script.js?v=20261207d"></script>
 </body>
 </html>
