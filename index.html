@@ -3,8 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfólio | Caio Belmont</title>
+  <title>Caio Belmont | Desenvolvedor Back End</title>
+  <meta name="description" content="Portfólio de Caio Belmont, estudante de Ciência da Computação na CESAR School em Recife. Projetos em Python, Django, Node.js e C." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Caio Belmont | Desenvolvedor Back End" />
+  <meta property="og:description" content="Estudante de Ciência da Computação, foco em Back End. Veja meus projetos e entre em contato." />
+  <meta property="og:image" content="assets/img/logo.webp" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -15,6 +23,7 @@
   <link rel="apple-touch-icon" href="assets/img/favicon.png" />
 </head>
 <body>
+  <a href="#about" class="skip-link">Pular para o conteúdo</a>
 
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
@@ -26,9 +35,10 @@
       <li><a href="#about" class="nav-link">Sobre</a></li>
       <li><a href="#skills" class="nav-link">Skills</a></li>
       <li><a href="#projects" class="nav-link">Projetos</a></li>
+      <li><a href="#inspirations" class="nav-link">Inspirações</a></li>
       <li><a href="#contact" class="nav-link">Contato</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>
   </nav>
@@ -55,9 +65,9 @@
         <a href="#contact" class="btn btn-outline">Falar Comigo</a>
       </div>
       <div class="hero-socials">
-        <a href="https://github.com/BelmontBeta" class="social-link" aria-label="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/caio-belmont-29b6191aa/" class="social-link" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
-        <a href="mailto:belmontcaiocontato@gmail.com" class="social-link" aria-label="Email" target="_blank"><i class="fas fa-envelope"></i></a>
+        <a href="https://github.com/BelmontBeta" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/caio-belmont-29b6191aa/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:belmontcaiocontato@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
       </div>
     </div>
     <div class="hero-image">
@@ -65,9 +75,10 @@
         <div class="avatar-ring"></div>
         <div class="avatar-placeholder">
           <img
-            src="assets/img/logo.png"
+            src="assets/img/logo.webp"
             alt="Foto de Caio Belmont"
             id="avatar-img"
+            width="720" height="960" fetchpriority="high"
             onerror="this.style.display='none'; document.getElementById('avatar-initials').style.display='flex';"
           />
           <div id="avatar-initials" class="avatar-initials" style="display:none;">CB</div>
@@ -173,43 +184,31 @@
         <div class="skill-card" data-category="frontend">
           <div class="skill-icon" style="--icon-color: #f7df1e"><i class="fab fa-js"></i></div>
           <span class="skill-name">JavaScript</span>
-          <div class="skill-bar"><div class="skill-fill" data-level="92"></div></div>
-          <span class="skill-level">95%</span>
         </div>
 
         <div class="skill-card" data-category="frontend">
           <div class="skill-icon" style="--icon-color: #e34f26"><i class="fab fa-html5"></i></div>
           <span class="skill-name">HTML5</span>
-          <div class="skill-bar"><div class="skill-fill" data-level="95"></div></div>
-          <span class="skill-level">95%</span>
         </div>
 
         <div class="skill-card" data-category="frontend">
           <div class="skill-icon" style="--icon-color: #1572b6"><i class="fab fa-css3-alt"></i></div>
           <span class="skill-name">CSS3</span>
-          <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-          <span class="skill-level">90%</span>
         </div>
 
         <div class="skill-card" data-category="backend">
           <div class="skill-icon" style="--icon-color: #68a063"><i class="fab fa-node-js"></i></div>
           <span class="skill-name">Node.js</span>
-          <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-          <span class="skill-level">75%</span>
         </div>
 
         <div class="skill-card" data-category="backend">
           <div class="skill-icon" style="--icon-color: #3776ab"><i class="fab fa-python"></i></div>
           <span class="skill-name">Python</span>
-          <div class="skill-bar"><div class="skill-fill" data-level="78"></div></div>
-          <span class="skill-level">68%</span>
         </div>
 
         <div class="skill-card" data-category="tools">
           <div class="skill-icon" style="--icon-color: #f05032"><i class="fab fa-git-alt"></i></div>
           <span class="skill-name">Git</span>
-          <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-          <span class="skill-level">70%</span>
         </div>
 
       </div>
@@ -224,35 +223,88 @@
         <h2 class="section-title">Meus <span class="highlight">Projetos</span></h2>
       </div>
 
-      <!-- EM CONSTRUÇÃO -->
-      <div class="under-construction">
-        <div class="construction-icon">
-          <i class="fas fa-hard-hat"></i>
-        </div>
-        <h3 class="construction-title">Em Construção</h3>
-        <p class="construction-text">
-          Estou preparando algo incrível por aqui.<br />
-          Em breve meus projetos estarão disponíveis para você conferir.
-        </p>
-        <div class="construction-dots">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
-
-      <!--
-      =============================================
-      PROJETOS — ADICIONAR DEPOIS
-      =============================================
-
       <div class="projects-grid">
-        ... (seus cards de projeto originais)
+
+        <article class="project-card">
+          <div class="project-image">
+            <div class="project-img-placeholder" style="--proj-color: #6c63ff"><i class="fas fa-puzzle-piece"></i></div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">LOGIC CORE</h3>
+            <p class="project-description">Jogo de aventura e lógica em C com raylib. Você controla o BIT, explora três salas e resolve minigames antes que a bateria acabe.</p>
+            <div class="project-tags"><span class="tag">C</span><span class="tag">raylib</span><span class="tag">Game dev</span></div>
+            <a class="project-cta" href="https://github.com/BelmontBeta/logiccore" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Ver no GitHub</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <div class="project-img-placeholder" style="--proj-color: #00d4aa"><i class="fas fa-leaf"></i></div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Projeto Impacta</h3>
+            <p class="project-description">Aplicação web em Django sobre gestão ESG para pequenas e médias empresas do setor alimentício. Feito em equipe na CESAR School.</p>
+            <div class="project-tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Projeto em equipe</span></div>
+            <a class="project-cta" href="https://github.com/BelmontBeta/projeto-impacta" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Ver no GitHub</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <div class="project-img-placeholder" style="--proj-color: #f7df1e"><i class="fas fa-clipboard-list"></i></div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">IA Formulário</h3>
+            <p class="project-description">Formulário para alunos registrarem onde e como usaram IA nos trabalhos da faculdade. Páginas estáticas em HTML, CSS e JavaScript.</p>
+            <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            <a class="project-cta" href="https://github.com/BelmontBeta/IA-Formulario" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Ver no GitHub</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <div class="project-img-placeholder" style="--proj-color: #ff6b6b"><i class="fas fa-desktop"></i></div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">CentralDesk</h3>
+            <p class="project-description">Sistema de gestão centralizada de informações, criado pela Turma A de Ciência da Computação da CESAR School.</p>
+            <div class="project-tags"><span class="tag">Projeto em equipe</span><span class="tag">CESAR School</span></div>
+            <a class="project-cta" href="https://github.com/BelmontBeta/CentralDesk-CC-Turma-A---CESAR-School" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Ver no GitHub</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <div class="project-img-placeholder" style="--proj-color: #3776ab"><i class="fas fa-gamepad"></i></div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Volterra</h3>
+            <p class="project-description">Jogo em C com mapa do Brasil dividido em regiões que vão sendo liberadas por fase, com versão em terminal e gráfica com raylib. Desenvolvido em dupla; participei do desenvolvimento.</p>
+            <div class="project-tags"><span class="tag">C</span><span class="tag">raylib</span><span class="tag">Projeto em equipe</span></div>
+            <a class="project-cta" href="https://github.com/HenriqueCarneiro-dev/VolTerra" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Ver no GitHub</a>
+          </div>
+        </article>
+
       </div>
 
-      =============================================
-      FIM DOS PROJETOS
-      =============================================
-      -->
+    </div>
+  </section>
 
+  <!-- INSPIRAÇÕES -->
+  <section class="inspirations section" id="inspirations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// referências</span>
+        <h2 class="section-title">Minhas <span class="highlight">inspirações</span></h2>
+      </div>
+      <div class="inspirations-buttons">
+        <a href="/paginas/professores.html" class="btn btn-primary">
+          <i class="fa-solid fa-eye"></i> Educadores
+        </a>
+        <a href="/paginas/Extras.html" class="btn btn-primary">
+          <i class="fa-solid fa-bolt"></i> Extras
+        </a>
+      </div>
     </div>
   </section>
 
@@ -266,27 +318,27 @@
       </div>
       <div class="contact-grid">
         <div class="contact-info">
-          <div class="contact-item">
+          <a class="contact-item" href="mailto:belmontcaiocontato@gmail.com">
             <div class="contact-icon"><i class="fas fa-envelope"></i></div>
             <div>
               <span class="contact-label">Email</span>
-              <a href="mailto:belmontcaiocontato@gmail.com" class="contact-value">BelmontCaioContato@gmail.com</a>
+              <span class="contact-value">BelmontCaioContato@gmail.com</span>
             </div>
-          </div>
-          <div class="contact-item">
+          </a>
+          <a class="contact-item" href="https://www.linkedin.com/in/caio-belmont-29b6191aa/" target="_blank" rel="noopener noreferrer">
             <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
             <div>
               <span class="contact-label">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/caio-belmont-29b6191aa/" class="contact-value">linkedin.com/in/CaioBelmont</a>
+              <span class="contact-value">linkedin.com/in/caio-belmont</span>
             </div>
-          </div>
-          <div class="contact-item">
+          </a>
+          <a class="contact-item" href="https://github.com/BelmontBeta" target="_blank" rel="noopener noreferrer">
             <div class="contact-icon"><i class="fab fa-github"></i></div>
             <div>
               <span class="contact-label">GitHub</span>
-              <a href="https://github.com/BelmontBeta" class="contact-value">github.com/BelmontBeta</a>
+              <span class="contact-value">github.com/BelmontBeta</span>
             </div>
-          </div>
+          </a>
           <div class="contact-item">
             <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
             <div>
@@ -347,8 +399,8 @@
         </div>
         <p>Feito com <span class="heart">♥</span> e muito café — Caio Belmont © 2026</p>
         <div class="footer-socials">
-          <a href="https://github.com/BelmontBeta" aria-label="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/caio-belmont-29b6191aa/" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://github.com/BelmontBeta" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/caio-belmont-29b6191aa/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
         </div>
       </div>
     </div>

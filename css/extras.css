@@ -1,0 +1,699 @@
+/* ========================================
+   RESET & VARIÁVEIS
+======================================== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  :root {
+    --primary: #6c63ff;
+    --primary-dark: #5a52d5;
+    --primary-glow: rgba(108, 99, 255, 0.3);
+    --secondary: #00d4aa;
+    --accent: #ff6b6b;
+    --youtube: #ff0000;
+    --youtube-glow: rgba(255, 0, 0, 0.25);
+    --spotify-color: #1db954;
+    --spotify-glow: rgba(29, 185, 84, 0.25);
+    --bg: #0a0a0f;
+    --bg-2: #111118;
+    --bg-3: #1a1a25;
+    --surface: #16161f;
+    --surface-2: #1e1e2e;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #e8e8f0;
+    --text-muted: #8888a0;
+    --text-dim: #555568;
+    --font: 'Inter', sans-serif;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --transition: 0.3s ease;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 40px var(--primary-glow);
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--bg-2);
+  }
+  
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-2); }
+  ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+  
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  
+  /* ========================================
+     UTILITÁRIOS
+  ======================================== */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  .highlight {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* ========================================
+     NAVBAR
+  ======================================== */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all var(--transition);
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .navbar.scrolled {
+    padding: 14px 60px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+  
+  .nav-logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  
+  .nav-logo a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  
+  .logo-bracket { color: var(--primary); }
+  
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+  }
+  
+  .nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: all var(--transition);
+  }
+  
+  .nav-link:hover {
+    color: var(--primary);
+    background: rgba(108, 99, 255, 0.1);
+  }
+  
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  
+  .hamburger span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: all var(--transition);
+  }
+  
+  .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+  
+  /* ========================================
+     PAGE HEADER
+  ======================================== */
+  .page-header {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 60px 80px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  
+  .page-header-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(108, 99, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108, 99, 255, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.12;
+    animation: blobFloat 8s ease-in-out infinite;
+  }
+  
+  .blob-1 {
+    width: 400px; height: 400px;
+    background: var(--primary);
+    top: -100px; right: 10%;
+  }
+  
+  .blob-2 {
+    width: 300px; height: 300px;
+    background: var(--secondary);
+    bottom: -50px; left: 5%;
+    animation-delay: -4s;
+  }
+  
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(20px, -30px) scale(1.05); }
+    66%       { transform: translate(-15px, 20px) scale(0.95); }
+  }
+  
+  .page-header-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    transition: all var(--transition);
+    margin-bottom: 8px;
+  }
+  
+  .back-link:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: rgba(108, 99, 255, 0.08);
+    transform: translateX(-4px);
+  }
+  
+  .section-tag {
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 500;
+    letter-spacing: 2px;
+    font-family: 'Courier New', monospace;
+  }
+  
+  .page-title {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  
+  .page-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 500px;
+  }
+  
+  /* ========================================
+     ARTISTAS WRAPPER
+  ======================================== */
+  .artistas-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  /* ========================================
+     ARTISTA CARD
+  ======================================== */
+  .artista-card {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 70px;
+    align-items: center;
+    padding: 70px 0;
+  }
+  
+  .artista-card.layout-right {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  
+  /* ========================================
+     FOTO LADO
+  ======================================== */
+  .artista-photo-side {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .artista-photo-frame {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;          /* círculo — combina mais com artistas */
+    overflow: hidden;
+    border: 3px solid var(--border);
+    box-shadow: var(--shadow);
+    background: var(--surface);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  
+  .artista-card:hover .artista-photo-frame {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: var(--shadow), 0 0 50px var(--primary-glow);
+    border-color: var(--primary);
+  }
+  
+  .artista-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  
+  .artista-card:hover .artista-photo {
+    transform: scale(1.06);
+  }
+  
+  .artista-photo-fallback {
+    display: none;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--bg-3), var(--surface-2));
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    color: var(--primary);
+    opacity: 0.4;
+  }
+  
+  /* Gradiente sutil na parte inferior da foto */
+  .artista-photo-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(10, 10, 15, 0.4) 100%
+    );
+    pointer-events: none;
+  }
+  
+  /* Anel decorativo atrás da foto */
+  .artista-photo-side::before {
+    content: '';
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    z-index: -1;
+    opacity: 0.2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    transition: opacity var(--transition), transform var(--transition);
+  }
+  
+  .artista-card:hover .artista-photo-side::before {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  
+  /* Badge com fone */
+  .artista-badge {
+    position: absolute;
+    bottom: 8px;
+    right: calc(50% - 130px);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1rem;
+    box-shadow: 0 4px 20px var(--primary-glow);
+    animation: badgePulse 2.5s ease-in-out infinite;
+  }
+  
+  .layout-right .artista-badge {
+    right: auto;
+    left: calc(50% - 130px);
+  }
+  
+  @keyframes badgePulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.12); }
+  }
+  
+  /* ========================================
+     INFO LADO
+  ======================================== */
+  .artista-info-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  .artista-number {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--border);
+    font-family: 'Courier New', monospace;
+    letter-spacing: -4px;
+    user-select: none;
+    transition: color var(--transition);
+  }
+  
+  .artista-card:hover .artista-number {
+    color: rgba(108, 99, 255, 0.2);
+  }
+  
+  .artista-genre {
+    font-size: 0.82rem;
+    color: var(--secondary);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Courier New', monospace;
+  }
+  
+  .artista-name {
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  
+  .artista-divider {
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 2px;
+    transition: width var(--transition);
+  }
+  
+  .artista-card:hover .artista-divider {
+    width: 100px;
+  }
+  
+  .artista-description {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 480px;
+  }
+  
+  /* ========================================
+     LINKS — YOUTUBE & SPOTIFY
+  ======================================== */
+  .artista-links {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  
+  .artista-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .artista-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.08);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+  
+  .artista-link:hover::before { opacity: 1; }
+  
+  /* YouTube */
+  .artista-link.youtube {
+    background: rgba(255, 0, 0, 0.1);
+    color: var(--youtube);
+    border-color: rgba(255, 0, 0, 0.25);
+  }
+  
+  .artista-link.youtube:hover {
+    background: var(--youtube);
+    color: #fff;
+    border-color: var(--youtube);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px var(--youtube-glow);
+  }
+  
+  .artista-link.youtube i {
+    font-size: 1.1rem;
+  }
+  
+  /* Spotify */
+  .artista-link.spotify {
+    background: rgba(29, 185, 84, 0.1);
+    color: var(--spotify-color);
+    border-color: rgba(29, 185, 84, 0.25);
+  }
+  
+  .artista-link.spotify:hover {
+    background: var(--spotify-color);
+    color: #fff;
+    border-color: var(--spotify-color);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px var(--spotify-glow);
+  }
+  
+  .artista-link.spotify i {
+    font-size: 1.1rem;
+  }
+  
+  /* ========================================
+     SEPARADOR
+  ======================================== */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 20px;
+  }
+  
+  .section-divider span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+  }
+  
+  .section-divider i {
+    color: var(--primary);
+    font-size: 1rem;
+    opacity: 0.5;
+  }
+  
+  /* ========================================
+     FOOTER
+  ======================================== */
+  .footer {
+    background: var(--bg-3);
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+  }
+  
+  .footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  .footer-content p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  
+  .heart { color: var(--accent); }
+  
+  .footer-socials {
+    display: flex;
+    gap: 16px;
+  }
+  
+  .footer-socials a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color var(--transition);
+  }
+  
+  .footer-socials a:hover { color: var(--primary); }
+  
+  /* ========================================
+     SCROLL TOP
+  ======================================== */
+  .scroll-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 4px 20px var(--primary-glow);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(16px);
+    transition: all var(--transition);
+    z-index: 999;
+  }
+  
+  .scroll-top.visible {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+  
+  .scroll-top:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px var(--primary-glow);
+  }
+  
+  /* ========================================
+     REVEAL
+  ======================================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* ========================================
+     RESPONSIVO
+  ======================================== */
+  @media (max-width: 1024px) {
+    .artista-card { gap: 50px; padding: 60px 0; }
+    .artista-photo-frame { width: 220px; height: 220px; }
+    .artista-photo-side::before { width: 240px; height: 240px; }
+  }
+  
+  @media (max-width: 768px) {
+    .navbar { padding: 16px 24px; }
+    .navbar.scrolled { padding: 12px 24px; }
+  
+  
+    .page-header { padding: 120px 24px 60px; min-height: 40vh; }
+  
+    .artistas-wrapper { padding: 40px 24px 80px; }
+  
+    /* Mobile: empilha, foto sempre no topo */
+    .artista-card,
+    .artista-card.layout-right {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding: 50px 0;
+      text-align: center;
+    }
+  
+    .layout-right .artista-photo-side { order: -1; }
+  
+    .artista-photo-frame { width: 180px; height: 180px; margin: 0 auto; }
+    .artista-photo-side::before { width: 200px; height: 200px; }
+  
+    .artista-badge {
+      right: calc(50% - 90px);
+    }
+  
+    .layout-right .artista-badge {
+      left: calc(50% - 90px);
+      right: auto;
+    }
+  
+    .artista-info-side { align-items: center; }
+    .artista-number { font-size: 3.5rem; }
+    .artista-description { text-align: center; }
+    .artista-links { justify-content: center; }
+  
+    .footer-content { flex-direction: column; text-align: center; }
+    .scroll-top { bottom: 20px; right: 20px; }
+  }
+  
+  @media (max-width: 480px) {
+    .artista-photo-frame { width: 160px; height: 160px; }
+    .artista-link { padding: 10px 18px; font-size: 0.85rem; }
+  }

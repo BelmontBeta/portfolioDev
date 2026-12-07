@@ -40,7 +40,11 @@ function type() {
   setTimeout(type, delay);
 }
 
-type();
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (typedEl) typedEl.textContent = phrases[0];
+} else {
+  type();
+}
 
 /* ========================================
    NAVBAR — SCROLL & MOBILE
@@ -50,26 +54,37 @@ const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('nav-links');
 const navLinkItems = document.querySelectorAll('.nav-link');
 
+let scrollTicking = false;
 window.addEventListener('scroll', () => {
-  if (navbar) {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-  }
-  updateActiveLink();
-  toggleScrollTop();
-});
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
+    updateActiveLink();
+    toggleScrollTop();
+    scrollTicking = false;
+  });
+}, { passive: true });
+
+function setMenu(open) {
+  hamburger.classList.toggle('active', open);
+  navLinks.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
+  hamburger.setAttribute('aria-expanded', String(open));
+  hamburger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+}
 
 if (hamburger && navLinks) {
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navLinks.classList.toggle('open');
+  hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false);
   });
 }
 
 navLinkItems.forEach(link => {
   link.addEventListener('click', () => {
     if (!hamburger || !navLinks) return;
-    hamburger.classList.remove('active');
-    navLinks.classList.remove('open');
+    setMenu(false);
   });
 });
 
@@ -137,27 +152,6 @@ const revealObserver = new IntersectionObserver(
 revealEls.forEach(el => revealObserver.observe(el));
 
 /* ========================================
-   SKILL BARS ANIMATION
-======================================== */
-const skillFills = document.querySelectorAll('.skill-fill');
-
-const skillObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const fill = entry.target;
-        const level = fill.getAttribute('data-level');
-        fill.style.width = `${level}%`;
-        skillObserver.unobserve(fill);
-      }
-    });
-  },
-  { threshold: 0.3 }
-);
-
-skillFills.forEach(fill => skillObserver.observe(fill));
-
-/* ========================================
    SKILL FILTER
 ======================================== */
 const filterBtns = document.querySelectorAll('.skill-filter');
@@ -191,13 +185,6 @@ filterBtns.forEach(btn => {
       }
     });
 
-    // Reativa as barras de skill visíveis após o filtro
-    setTimeout(() => {
-      document.querySelectorAll('.skill-card:not(.hidden) .skill-fill').forEach(fill => {
-        const level = fill.getAttribute('data-level');
-        fill.style.width = `${level}%`;
-      });
-    }, 350);
   });
 });
 
@@ -258,12 +245,7 @@ const avatarImg = document.getElementById('avatar-img');
 const avatarInitials = document.getElementById('avatar-initials');
 
 if (avatarImg) {
-  avatarImg.addEventListener('load', () => {
-    console.log('%c✅ Foto carregada com sucesso!', 'color: #00d4aa; font-weight: bold;');
-  });
-
   avatarImg.addEventListener('error', () => {
-    console.warn('⚠️ Foto não encontrada. Verifique o caminho:', avatarImg.src);
     avatarImg.style.display = 'none';
     if (avatarInitials) {
       avatarInitials.style.display = 'flex';
