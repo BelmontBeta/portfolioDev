@@ -13,14 +13,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/css/style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <!-- FAVICON -->
-  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-  <link rel="shortcut icon" type="image/png" href="assets/img/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/img/favicon.png" />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
 </head>
 <body>
   <a href="#about" class="skip-link">Pular para o conteúdo</a>
@@ -117,7 +117,7 @@
             Quando não estou codando, gosto de contribuir com open source, explorar novas
             tecnologias e compartilhar conhecimento na comunidade.
           </p>
-          <!-- Estatísticas comentadas por enquanto
+          <!-- Estatísticas comentadas por enquanto até eu ter coisas boas
           <div class="about-stats">
             <div class="stat">
               <span class="stat-number" data-target="5">0</span><span>+</span>
@@ -133,7 +133,7 @@
             </div>
           </div>
           -->
-          <a href="assets/cv/Caio Henrique De Sena Belmont.pdf" class="btn btn-primary" download>
+          <a href="assets/cv/Caio_Henrique_De_Sena_Belmont.pdf" class="btn btn-primary" download>
             <i class="fas fa-download"></i> Download CV
           </a>
         </div>
@@ -224,6 +224,79 @@
       </div>
 
       <div class="projects-grid">
+        
+        <!-- Projeto: L.A Prime Soluções -->
+        <div class="project-card">
+          <div class="project-image">
+            <img src="/assets/servicos/laprime.png" alt="L.A Prime Soluções" />
+            <div class="project-overlay">
+              <a href="https://laprimesolucoes.vercel.app/index.html" target="_blank" class="project-btn">
+                <i class="fas fa-external-link-alt"></i> Ver Projeto
+              </a>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">L.A Prime Soluções</h3>
+            <p class="project-description">
+              Plataforma moderna de soluções empresariais desenvolvida com foco em design responsivo e experiência do usuário. Apresenta informações sobre serviços, portfólio e formas de contato para potenciais clientes.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">HTML5</span>
+              <span class="project-tag">CSS3</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Vercel</span>
+            </div>
+          </div>
+        </div>
+
+         <!-- Projeto: I.A Register Website -->
+        <div class="project-card">
+          <div class="project-image">
+            <img src="/assets/servicos/registros-ia.png" alt="I.A Register Website" />
+            <div class="project-overlay">
+              <a href="https://ia-formulario-xi.vercel.app/dados.html" target="_blank" class="project-btn">
+                <i class="fas fa-external-link-alt"></i> Ver Projeto
+              </a>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">I.A Register Website</h3>
+            <p class="project-description">
+            Site desenvolvido com objetivo para o grupo de alunos ou equipe de projeto registrarem todo momento que utilizaram I.A no projeto
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">HTML5</span>
+              <span class="project-tag">CSS3</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Supabase</span>
+              <span class="project-tag">Vercel</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Central Desk Cesar School -->
+        <div class="project-card">
+          <div class="project-image">
+            <img src="/assets/servicos/centraldesk.png" alt="Central Desk Cesar School" />
+            <div class="project-overlay">
+              <a href="https://centraldesk-cesar.vercel.app" target="_blank" class="project-btn">
+                <i class="fas fa-external-link-alt"></i> Ver Projeto
+              </a>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Central Desk - Cesar School</h3>
+            <p class="project-description">
+              Pagina de controle para acompanhamento de grade escolar e datas de provas monitorias e links para conteudo!
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">HTML5</span>
+              <span class="project-tag">CSS3</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Vercel</span>
+            </div>
+          </div>
+        </div>
 
         <article class="project-card">
           <div class="project-image">
@@ -246,30 +319,6 @@
             <p class="project-description">Aplicação web em Django sobre gestão ESG para pequenas e médias empresas do setor alimentício. Feito em equipe na CESAR School.</p>
             <div class="project-tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Projeto em equipe</span></div>
             <a class="project-cta" href="https://github.com/BelmontBeta/projeto-impacta" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Ver no GitHub</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-image">
-            <div class="project-img-placeholder" style="--proj-color: #f7df1e"><i class="fas fa-clipboard-list"></i></div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">IA Formulário</h3>
-            <p class="project-description">Formulário para alunos registrarem onde e como usaram IA nos trabalhos da faculdade. Páginas estáticas em HTML, CSS e JavaScript.</p>
-            <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-            <a class="project-cta" href="https://github.com/BelmontBeta/IA-Formulario" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Ver no GitHub</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-image">
-            <div class="project-img-placeholder" style="--proj-color: #ff6b6b"><i class="fas fa-desktop"></i></div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">CentralDesk</h3>
-            <p class="project-description">Sistema de gestão centralizada de informações, criado pela Turma A de Ciência da Computação da CESAR School.</p>
-            <div class="project-tags"><span class="tag">Projeto em equipe</span><span class="tag">CESAR School</span></div>
-            <a class="project-cta" href="https://github.com/BelmontBeta/CentralDesk-CC-Turma-A---CESAR-School" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Ver no GitHub</a>
           </div>
         </article>
 
@@ -354,14 +403,10 @@
           action="https://formsubmit.co/belmontcaiocontato@gmail.com"
           method="POST"
         >
-          <!-- Configurações ocultas do FormSubmit -->
           <input type="hidden" name="_subject" value="Novo contato pelo portfólio!" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_template" value="table" />
-          <!-- IMPORTANTE: por enquanto remove o _next pra não redirecionar pra site inexistente -->
-          <!-- <input type="hidden" name="_next" value="https://SEU_SITE.com/obrigado.html" /> -->
 
-          <!-- Campos normais -->
           <div class="form-group">
             <label for="name">Nome</label>
             <input type="text" id="name" name="name" placeholder="Seu nome" required />
@@ -410,6 +455,6 @@
     <i class="fas fa-chevron-up"></i>
   </button>
 
-  <script src="script.js"></script>
+  <script src="/sistemas/script.js"></script>
 </body>
 </html>
