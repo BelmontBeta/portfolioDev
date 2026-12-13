@@ -1274,6 +1274,7 @@ a.contact-item { text-decoration: none; color: inherit; }
 
   .hero-image {
     justify-content: center;
+    order: -1;
   }
 
   .avatar-wrapper {
